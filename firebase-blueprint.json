@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated customer profile and notification preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 320 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "role": { "type": "string", "enum": ["customer", "super_admin"] },
+        "loyaltyPoints": { "type": "integer", "minimum": 0 },
+        "notifyWhatsapp": { "type": "boolean" },
+        "notifyEmail": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "displayName", "role", "loyaltyPoints"]
+    },
+    "SalonConfig": {
+      "title": "Salon Configuration",
+      "description": "Public brand identity, hours, holidays, FAQs, and status override (server-managed).",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 80 },
+        "timezone": { "type": "string", "maxLength": 40 },
+        "currency": { "type": "string", "maxLength": 8 }
+      },
+      "required": ["brandName", "timezone", "currency"]
+    },
+    "ServiceCategory": {
+      "title": "Service Category",
+      "description": "Public salon service categories (server-managed).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80 },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["name", "slug"]
+    },
+    "Service": {
+      "title": "Salon Service",
+      "description": "Public service catalog item (server-managed).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 100 },
+        "priceInr": { "type": "integer", "minimum": 0 },
+        "durationMin": { "type": "integer", "minimum": 5 }
+      },
+      "required": ["name", "slug", "priceInr", "durationMin"]
+    },
+    "Stylist": {
+      "title": "Stylist Profile",
+      "description": "Public artist directory entry (server-managed).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80 },
+        "designation": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["name", "slug"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Item",
+      "description": "Consented transformation and studio photography (server-managed).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 50 },
+        "imageUrl": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["title", "category", "imageUrl"]
+    },
+    "Review": {
+      "title": "Client Review",
+      "description": "Published guest review (server-managed).",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "comment": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["customerName", "rating", "comment"]
+    },
+    "Promotion": {
+      "title": "Promotion Code",
+      "description": "Active promotional discount code (server-managed).",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 30 },
+        "title": { "type": "string", "maxLength": 100 },
+        "discountPercent": { "type": "integer", "minimum": 1, "maximum": 90 }
+      },
+      "required": ["code", "title", "discountPercent"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Private booking record managed exclusively via verified server Admin SDK APIs.",
+      "type": "object",
+      "properties": {
+        "bookingCode": { "type": "string", "maxLength": 20 },
+        "stylistId": { "type": "string", "maxLength": 64 },
+        "appointmentDate": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "maxLength": 24 }
+      },
+      "required": ["bookingCode", "stylistId", "appointmentDate", "status"]
+    },
+    "QueueEntry": {
+      "title": "Queue Entry",
+      "description": "Virtual queue entry managed exclusively via verified server Admin SDK APIs.",
+      "type": "object",
+      "properties": {
+        "tokenNumber": { "type": "string", "maxLength": 16 },
+        "queueDate": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "maxLength": 24 }
+      },
+      "required": ["tokenNumber", "queueDate", "status"]
+    },
+    "Payment": {
+      "title": "Payment Record",
+      "description": "Recorded studio payment managed exclusively via Admin SDK APIs.",
+      "type": "object",
+      "properties": {
+        "amountInr": { "type": "integer", "minimum": 0 },
+        "method": { "type": "string", "maxLength": 24 }
+      },
+      "required": ["amountInr", "method"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Immutable administrative audit trail (server-only).",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 80 },
+        "actorEmail": { "type": "string", "maxLength": 320 }
+      },
+      "required": ["action"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Customer notification entry (server-managed).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["userId", "title"]
+    },
+    "LoyaltyTransaction": {
+      "title": "Loyalty Transaction",
+      "description": "Customer loyalty ledger entry (server-managed).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "pointsDelta": { "type": "integer" }
+      },
+      "required": ["userId", "pointsDelta"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Owner-scoped user profile & preferences." },
+    "/salon_config/{docId}": { "schema": "SalonConfig", "description": "Public salon configuration & hours." },
+    "/categories/{id}": { "schema": "ServiceCategory", "description": "Public service categories." },
+    "/services/{id}": { "schema": "Service", "description": "Public services catalog." },
+    "/stylists/{id}": { "schema": "Stylist", "description": "Public artist profiles." },
+    "/gallery/{id}": { "schema": "GalleryItem", "description": "Public consented gallery items." },
+    "/reviews/{id}": { "schema": "Review", "description": "Published guest reviews." },
+    "/promotions/{id}": { "schema": "Promotion", "description": "Active promotions." },
+    "/appointments/{id}": { "schema": "Appointment", "description": "Private bookings (server-only)." },
+    "/queue_entries/{id}": { "schema": "QueueEntry", "description": "Virtual queue records (server-only)." },
+    "/payments/{id}": { "schema": "Payment", "description": "Payments ledger (server-only)." },
+    "/audit_logs/{id}": { "schema": "AuditLog", "description": "Admin audit trail (server-only)." },
+    "/notifications/{id}": { "schema": "Notification", "description": "User notifications (server-only)." },
+    "/loyalty_transactions/{id}": { "schema": "LoyaltyTransaction", "description": "Loyalty points ledger (server-only)." }
+  }
+}

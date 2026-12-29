@@ -1,0 +1,170 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - /users/{userId}: uid (string, immutable, == userId), displayName (string 1..100, non-blank),
+//   email (string <= 320, optional, must match verified token email on create, immutable for non-admins),
+//   phone (string <= 24, optional), role ('customer' | 'super_admin', 'customer' on create, immutable for non-admins),
+//   loyaltyPoints (int 0..1000000, 0 on create, immutable for non-admins),
+//   notifyWhatsapp (bool, optional), notifyEmail (bool, optional),
+//   createdAt (ISO string <= 40, immutable), updatedAt (ISO string <= 40)
+// - Public read-only catalog (server-managed via Admin SDK only):
+//   /salon_config/{docId}, /categories/{id}, /services/{id}, /stylists/{id},
+//   /gallery/{id}, /reviews/{id}, /promotions/{id}
+// - Server-only private collections (managed exclusively via verified Admin SDK APIs):
+//   /appointments/{id}, /queue_entries/{id}, /payments/{id}, /audit_logs/{id},
+//   /notifications/{id}, /loyalty_transactions/{id}
+//
+// Access Matrix:
+// - /users/{userId} -> get: isOwner(userId) || isAdmin(); list: isAdmin();
+//   create: isOwner(userId) && role == 'customer' && loyaltyPoints == 0 && email matches verified token;
+//   update: (isOwner(userId) && role/loyaltyPoints/email/uid/createdAt unchanged) || isAdmin();
+//   delete: isAdmin() (prevents delete-and-recreate bypass / reward farming)
+// - Public catalog collections -> get/list: true (intentional public salon menu); write: false
+// - Private/server collections -> read/write: false (Admin SDK only; zero client PII exposure)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.get('email', '').lower() == 'rajdeepbaruah010@gmail.com'
+        && request.auth.token.get('email_verified', false) == true;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 320
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidIsoTimestamp(ts) {
+      return ts is string
+        && ts.size() >= 19
+        && ts.size() <= 40
+        && ts.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*");
+    }
+
+    function isValidPhone(phone) {
+      return phone is string
+        && phone.size() <= 24
+        && (phone == '' || phone.matches("^[+0-9 ()-]{7,24}$"));
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'loyaltyPoints'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'phone', 'role',
+          'loyaltyPoints', 'notifyWhatsapp', 'notifyEmail',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.displayName is string
+        && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.displayName.matches(".*\\S.*")
+        && (!('email' in data) || data.email == '' || isValidEmail(data.email))
+        && (!('phone' in data) || isValidPhone(data.phone))
+        && data.role in ['customer', 'super_admin']
+        && data.loyaltyPoints is int
+        && data.loyaltyPoints >= 0
+        && data.loyaltyPoints <= 1000000
+        && (!('notifyWhatsapp' in data) || data.notifyWhatsapp is bool)
+        && (!('notifyEmail' in data) || data.notifyEmail is bool)
+        && (!('createdAt' in data) || isValidIsoTimestamp(data.createdAt))
+        && (!('updatedAt' in data) || isValidIsoTimestamp(data.updatedAt));
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && isValidUserProfile(request.resource.data)
+        && request.resource.data.uid == userId
+        && request.resource.data.role == 'customer'
+        && request.resource.data.loyaltyPoints == 0
+        && (
+          !('email' in request.resource.data)
+          || request.resource.data.email == ''
+          || (
+            request.auth.token.get('email_verified', false) == true
+            && request.resource.data.email.lower() == request.auth.token.get('email', '').lower()
+          )
+        );
+      allow update: if isValidUserProfile(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'createdAt'])
+        && (
+          (
+            isOwner(userId)
+            && areImmutableFieldsUnchanged(['role', 'loyaltyPoints', 'email'])
+          )
+          || isAdmin()
+        );
+      allow delete: if isAdmin();
+    }
+
+    // Intentional public salon catalog (read-only on client, managed via Admin SDK)
+    match /salon_config/{docId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+    match /categories/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+    match /services/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+    match /stylists/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+    match /gallery/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+    match /reviews/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+    match /promotions/{id} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    // Server-owned private/operational collections (Admin SDK only)
+    match /appointments/{id} {
+      allow read, write: if false;
+    }
+    match /queue_entries/{id} {
+      allow read, write: if false;
+    }
+    match /payments/{id} {
+      allow read, write: if false;
+    }
+    match /audit_logs/{id} {
+      allow read, write: if false;
+    }
+    match /notifications/{id} {
+      allow read, write: if false;
+    }
+    match /loyalty_transactions/{id} {
+      allow read, write: if false;
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

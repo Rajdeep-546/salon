@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --color-ivory: #F8F6F1;
+  --color-sand: #E9E3D9;
+  --color-charcoal: #191916;
+  --color-espresso: #171613;
+  --color-bronze: #A48A63;
+  --color-bronze-light: #DEC49A;
+  --color-warmgrey: #4E4B45;
+  --color-forest: #286044;
+  --color-amber: #A65B19;
+  --color-crimson: #A33D3D;
+
+  --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Google Sans", "Google Sans Flex", "Roboto", system-ui, -apple-system, sans-serif;
+  --font-ui: "Roboto", "Google Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Roboto", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F8F6F1;
+  color: #191916;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #F8F6F1;
+  color: #191916;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+small, label, dt, nav, button, input, select, textarea, th {
+  font-family: var(--font-sans);
+}
+
+/* Clean, calm transparent frosted-glass panel over hero photography (no wobble/tilt) */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(23, 22, 19, 0.44) 0%,
+    rgba(23, 22, 19, 0.30) 100%
+  );
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(248, 246, 241, 0.24);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-tile {
+  background: rgba(248, 246, 241, 0.08);
+  border: 1px solid rgba(248, 246, 241, 0.16);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+.glass-tile:hover {
+  background: rgba(248, 246, 241, 0.14);
+  border-color: rgba(222, 196, 154, 0.48);
+}
+
+.glass-chip {
+  background: rgba(23, 22, 19, 0.45);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(248, 246, 241, 0.22);
+}
+
+/* Silky-smooth slow image zoom for category, service, artist, and gallery cards */
+.img-zoom-wrap {
+  overflow: hidden;
+  transform: translateZ(0);
+}
+.img-zoom {
+  transform: scale(1) translateZ(0);
+  transition: transform 1100ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.group:hover .img-zoom,
+.group:focus-within .img-zoom {
+  transform: scale(1.045) translateZ(0);
+}
+
+/* Subtle live status dot pulse */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.72; }
+  70% { transform: scale(2.05); opacity: 0; }
+  100% { transform: scale(2.05); opacity: 0; }
+}
+.status-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+.font-ui {
+  font-family: var(--font-ui);
+}
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Higher-contrast muted ink for effortless legibility on Warm Ivory */
+.text-\[\#716E67\] {
+  color: #4E4B45;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+}
