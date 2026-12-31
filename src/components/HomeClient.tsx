@@ -122,145 +122,157 @@ export function HomeClient({
 
   return (
     <div className="overflow-x-hidden">
-      {/* CINEMATIC HERO — Clean transparent frosted-glass card, compact & balanced on phone */}
-      <section className="relative min-h-[82svh] sm:min-h-[90svh] lg:min-h-[100svh] flex flex-col justify-end bg-[#171613] text-[#F8F6F1] overflow-hidden">
+      {/* CINEMATIC HERO — Minimal & airy on phone, refined editorial frosted-glass card on desktop */}
+      <section className="relative min-h-[calc(100svh-62px)] lg:min-h-[100svh] flex flex-col justify-end bg-[#171613] text-[#F8F6F1] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={settings.heroImageUrl}
             alt="MAISON STUDIO architectural salon interior"
-            className="w-full h-full object-cover object-center opacity-90"
+            className="w-full h-full object-cover object-center opacity-92"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171613]/90 via-[#171613]/42 to-[#171613]/32" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#171613]/92 via-[#171613]/38 to-[#171613]/20 lg:from-[#171613]/88 lg:via-[#171613]/36 lg:to-[#171613]/26" />
         </div>
 
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-10 pt-20 pb-7 sm:pt-24 sm:pb-12 lg:pt-28 lg:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-end">
-            {/* Editorial Headline */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 md:px-10 pt-24 pb-8 sm:pb-11 lg:pt-28 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+            {/* Editorial Headline & Primary Actions */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 glass-chip px-2.5 py-1 sm:px-3.5 sm:py-2 mb-3 sm:mb-5">
-                <span
-                  className="relative w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full inline-block status-pulse"
-                  style={{ backgroundColor: statusColor, color: statusColor }}
-                />
-                <span className="text-[10.5px] sm:text-xs font-medium tracking-[0.05em] text-[#F8F6F1]">
-                  {settings.city} · 4.9★ · {live.label}
-                </span>
-              </div>
-
-              <h1 className="font-display text-[2.2rem] sm:text-[3.5rem] lg:text-[clamp(4.2rem,7.2vw,6.8rem)] leading-[0.98] sm:leading-[0.94] tracking-[-0.02em] text-[#F8F6F1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+              <h1 className="font-display text-[clamp(2.55rem,11vw,3.6rem)] lg:text-[clamp(4.2rem,7.2vw,6.8rem)] leading-[0.96] lg:leading-[0.94] tracking-[-0.02em] text-[#F8F6F1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.42)]">
                 <span className="block">{settings.heroTitlePrimary}</span>
-                <span className="block font-editorial italic font-light text-[#F3EAD8] mt-0.5 sm:mt-1">
+                <span className="block font-editorial italic font-light text-[#F3EAD8] mt-1">
                   {settings.heroTitleItalic}
                 </span>
               </h1>
 
-              <p className="text-[13px] sm:text-base lg:text-lg text-[#F8F6F1]/92 max-w-md lg:max-w-xl leading-snug sm:leading-relaxed mt-2.5 sm:mt-5 font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+              <p className="text-[14px] sm:text-base lg:text-lg text-[#F8F6F1]/88 max-w-sm sm:max-w-md lg:max-w-xl leading-relaxed mt-3.5 lg:mt-5 font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 {settings.heroSubtitle}
               </p>
 
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 mt-4 sm:mt-7">
+              {/* Single clean CTA row */}
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4 mt-6 lg:mt-7">
                 <Link
                   href="/book"
                   style={{ backgroundColor: "#F8F6F1", color: "#171613" }}
-                  className="px-3.5 sm:px-7 py-2.5 sm:py-4 text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] inline-flex items-center justify-center gap-1.5 sm:gap-2 hover:bg-[#DEC49A] transition-colors shadow-lg whitespace-nowrap"
+                  className="px-4 sm:px-7 py-3.5 lg:py-4 text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 hover:bg-[#DEC49A] transition-colors shadow-lg whitespace-nowrap"
                 >
                   Book Slot <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  href="/services"
-                  className="glass-chip px-3.5 sm:px-7 py-2.5 sm:py-4 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#F8F6F1] inline-flex items-center justify-center gap-2 hover:border-[#DEC49A] hover:text-[#DEC49A] transition-colors whitespace-nowrap"
+                  href="/queue"
+                  className="lg:hidden glass-chip px-4 py-3.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F8F6F1] inline-flex items-center justify-center gap-2 hover:border-[#DEC49A] hover:text-[#DEC49A] transition-colors whitespace-nowrap"
                 >
-                  Services
+                  Join Queue
+                </Link>
+                <Link
+                  href="/services"
+                  className="hidden lg:inline-flex glass-chip px-7 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#F8F6F1] items-center justify-center gap-2 hover:border-[#DEC49A] hover:text-[#DEC49A] transition-colors whitespace-nowrap"
+                >
+                  Explore Services
                 </Link>
               </div>
-            </div>
 
-            {/* Clean Transparent Frosted-Glass Live Status Card (compact on phone) */}
-            <aside
-              aria-label="Live salon status"
-              className="lg:col-span-5 glass-panel p-3.5 sm:p-6 md:p-7 text-[#F8F6F1]"
-            >
-              <div className="flex items-center justify-between border-b border-[#F8F6F1]/20 pb-2.5 sm:pb-3.5">
-                <div className="flex items-center gap-2">
+              {/* Minimal Mobile-Only Live Status Line (no boxy card) */}
+              <Link
+                href="/queue"
+                aria-label="View live salon queue and status"
+                className="lg:hidden mt-6 pt-3.5 border-t border-[#F8F6F1]/22 flex items-center justify-between gap-3 text-[#F8F6F1]/92 active:opacity-75 transition-opacity"
+              >
+                <span className="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.02em] min-w-0">
                   <span
-                    className="relative w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full inline-block status-pulse"
+                    className="relative w-2 h-2 rounded-full inline-block shrink-0 status-pulse"
                     style={{ backgroundColor: statusColor, color: statusColor }}
                   />
-                  <span className="text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#F8F6F1]">
+                  <span className="truncate">{live.label}</span>
+                  <span className="text-[#F8F6F1]/40">·</span>
+                  <span className="font-mono-num text-[#F3EAD8] whitespace-nowrap">
+                    {live.estimatedWaitMin === 0
+                      ? "No wait"
+                      : `${live.estimatedWaitMin}–${live.estimatedWaitMax}m wait`}
+                  </span>
+                </span>
+                <span className="font-mono-num text-[11px] text-[#DEC49A] whitespace-nowrap shrink-0">
+                  {live.nextAppointmentSlot
+                    ? `Next ${live.nextAppointmentSlot}`
+                    : live.opensAt
+                    ? `Opens ${live.opensAt}`
+                    : "Queue"}
+                </span>
+              </Link>
+            </div>
+
+            {/* Desktop-Only Refined Frosted-Glass Live Status Card */}
+            <aside
+              aria-label="Live salon status"
+              className="hidden lg:block lg:col-span-5 glass-panel p-7 text-[#F8F6F1]"
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-[#F8F6F1]/18">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="relative w-2 h-2 rounded-full inline-block status-pulse"
+                    style={{ backgroundColor: statusColor, color: statusColor }}
+                  />
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#F8F6F1]">
                     {live.label}
                   </span>
                 </div>
-                <span className="font-mono-num text-[11px] sm:text-xs font-medium text-[#F3EAD8]">
+                <span className="font-mono-num text-xs text-[#F3EAD8]">
                   {live.closesAt
-                    ? `Closes ${live.closesAt}`
+                    ? `Until ${live.closesAt}`
                     : live.opensAt
                     ? `Opens ${live.opensAt}`
                     : "Holiday"}
                 </span>
               </div>
 
-              <p className="text-[11.5px] sm:text-[13px] font-normal text-[#F8F6F1]/90 mt-2 sm:mt-3 leading-snug sm:leading-relaxed">
-                {live.message}
-              </p>
-
-              <dl className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-3 sm:mt-4">
-                <div className="glass-tile p-2 sm:p-3">
-                  <dt className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-[#DEC49A]">
+              <dl className="grid grid-cols-2 border-b border-[#F8F6F1]/18">
+                <div className="py-4 pr-4 border-b border-r border-[#F8F6F1]/12">
+                  <dt className="text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#DEC49A]">
                     Waiting
                   </dt>
-                  <dd className="font-mono-num text-base sm:text-2xl font-semibold text-[#F8F6F1] mt-0.5 leading-tight">
+                  <dd className="font-mono-num text-2xl font-medium text-[#F8F6F1] mt-1 leading-tight">
                     {String(live.waitingCount).padStart(2, "0")}
                   </dd>
                 </div>
-                <div className="glass-tile p-2 sm:p-3">
-                  <dt className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-[#DEC49A]">
+                <div className="py-4 pl-5 border-b border-[#F8F6F1]/12">
+                  <dt className="text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#DEC49A]">
                     Walk-In Wait
                   </dt>
-                  <dd className="font-mono-num text-base sm:text-2xl font-semibold text-[#F8F6F1] mt-0.5 leading-tight">
+                  <dd className="font-mono-num text-2xl font-medium text-[#F8F6F1] mt-1 leading-tight">
                     {live.estimatedWaitMin === 0
                       ? "Now"
                       : `${live.estimatedWaitMin}–${live.estimatedWaitMax}m`}
                   </dd>
                 </div>
-                <div className="glass-tile p-2 sm:p-3">
-                  <dt className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-[#DEC49A]">
+                <div className="py-4 pr-4 border-r border-[#F8F6F1]/12">
+                  <dt className="text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#DEC49A]">
                     Stylists Free
                   </dt>
-                  <dd className="font-mono-num text-sm sm:text-xl font-semibold text-[#F8F6F1] mt-0.5 leading-tight">
+                  <dd className="font-mono-num text-xl font-medium text-[#F8F6F1] mt-1 leading-tight">
                     {String(live.availableStylists).padStart(2, "0")}
-                    <span className="text-[11px] sm:text-xs font-normal text-[#F3EAD8]/85">
+                    <span className="text-xs font-normal text-[#F3EAD8]/75">
                       {" "}/ {live.totalActiveStylists}
                     </span>
                   </dd>
                 </div>
-                <div className="glass-tile p-2 sm:p-3">
-                  <dt className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-[#DEC49A]">
+                <div className="py-4 pl-5">
+                  <dt className="text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#DEC49A]">
                     Next Slot
                   </dt>
-                  <dd className="font-mono-num text-[12px] sm:text-[15px] font-semibold text-[#F8F6F1] mt-0.5 sm:mt-1 leading-tight">
+                  <dd className="font-mono-num text-lg font-medium text-[#F8F6F1] mt-1 leading-tight">
                     {live.nextAppointmentSlot || "Tomorrow"}
                   </dd>
                 </div>
               </dl>
 
-              <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-3 sm:mt-4">
-                <Link
-                  href="/book"
-                  style={{ backgroundColor: "#F8F6F1", color: "#171613" }}
-                  className="py-2 sm:py-3 px-2.5 sm:px-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.1em] text-center hover:bg-[#DEC49A] transition-colors"
-                >
-                  Book Slot
-                </Link>
-                <Link
-                  href="/queue"
-                  className="py-2 sm:py-3 px-2.5 sm:px-3 border border-[#F8F6F1]/45 bg-[#F8F6F1]/10 text-[#F8F6F1] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.1em] text-center hover:bg-[#F8F6F1]/22 transition-colors"
-                >
-                  Join Queue
-                </Link>
-              </div>
+              <Link
+                href="/queue"
+                className="mt-5 w-full py-3.5 px-4 border border-[#F8F6F1]/35 bg-[#F8F6F1]/10 text-[#F8F6F1] text-xs font-semibold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 hover:bg-[#F8F6F1]/20 hover:border-[#DEC49A] hover:text-[#DEC49A] transition-colors"
+              >
+                Join Live Queue <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
 
-              <div className="mt-2.5 sm:mt-3.5 pt-2 sm:pt-3 border-t border-[#F8F6F1]/15 flex items-center justify-between text-[10px] sm:text-[11px] font-medium tracking-[0.08em] uppercase">
-                <span className="inline-flex items-center gap-1.5 sm:gap-2 text-[#F8F6F1]/88">
+              <div className="mt-4 flex items-center justify-between text-[10.5px] font-medium tracking-[0.08em] uppercase text-[#F8F6F1]/75">
+                <span className="inline-flex items-center gap-2">
                   <span
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ backgroundColor: sseConnected ? "#4ADE80" : "#DEC49A" }}
